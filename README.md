@@ -40,7 +40,7 @@ The CNN model supports three categories:
 - Pandas
 - Matplotlib
 - OpenCV
-- Flask
+- FastAPI
 - HTML / CSS
 
 ## 🏗️ System Architecture
@@ -100,7 +100,7 @@ Screenshots of the web application and model predictions will be added here.
 4. Run the Flask application using the entry-point file in the project.
 
    ```bash
-   python app.py
+   python main.py
    ```
 
    The exact entry-point filename may need to be adjusted to match the repository.
