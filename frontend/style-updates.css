@@ -1,0 +1,208 @@
+
+/* NEUROSCAN AI FRONTEND UPGRADES */
+
+
+/* BRAIN ILLUSTRATION */
+
+.brain-svg {
+    width: 76px;
+    height: 76px;
+    color: #65e2f2;
+    filter: drop-shadow(0 0 13px rgba(53, 197, 244, 0.24));
+}
+
+.visual-center {
+    position: relative;
+    overflow: hidden;
+}
+
+.visual-center::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.08),
+            transparent 55%
+        );
+
+    pointer-events: none;
+}
+
+
+/* CNN CONFIDENCE METER */
+
+.confidence-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 9px;
+}
+
+.confidence-heading .confidence-text {
+    margin: 0;
+}
+
+.confidence-percent {
+    color: #7ce8f2;
+    font-size: 13px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.confidence-track {
+    height: 9px;
+    margin-top: 13px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(119, 166, 204, 0.14);
+    border-radius: 99px;
+
+    background: #091423;
+}
+
+.confidence-fill {
+    width: 0;
+    height: 100%;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            #159fd7,
+            #3bd4e7 70%,
+            #8ce9d0
+        );
+
+    box-shadow: 0 0 14px rgba(53, 197, 244, 0.25);
+
+    transition:
+        width 750ms cubic-bezier(.2,.8,.2,1);
+}
+
+.confidence-note {
+    margin-top: 10px;
+    color: #7188a2;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+
+/* ORIGINAL MRI VS U-NET OVERLAY */
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+}
+
+.comparison-item {
+    min-width: 0;
+}
+
+.comparison-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    min-height: 25px;
+    margin-bottom: 9px;
+
+    color: #a9bfd6;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.comparison-dot {
+    width: 7px;
+    height: 7px;
+
+    flex: 0 0 7px;
+
+    border-radius: 50%;
+}
+
+.original-dot {
+    background: #77a9d9;
+}
+
+.overlay-dot {
+    background: #ed535d;
+
+    box-shadow:
+        0 0 8px rgba(237, 83, 93, 0.35);
+}
+
+
+/* COMPARISON IMAGE VIEWER */
+
+.comparison-item .segmentation-viewer {
+    min-height: 190px;
+    height: 220px;
+
+    padding: 8px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.comparison-item .segmentation-viewer img {
+    width: 100%;
+    height: 100%;
+
+    max-height: 202px;
+
+    object-fit: contain;
+}
+
+
+/* RESULTS DISCLAIMER */
+
+.result-disclaimer {
+    margin: 14px 2px 0;
+
+    color: #8fa6bf;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+
+/* HIDE ELEMENTS */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .comparison-item .segmentation-viewer {
+        height: 190px;
+    }
+}
+
+@media (max-width: 560px) {
+    .comparison-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-item .segmentation-viewer {
+        height: 240px;
+    }
+
+    .comparison-item .segmentation-viewer img {
+        max-height: 222px;
+    }
+}

@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NeuroScan AI | Brain Tumor Detection</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style-updates.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="#home" class="brand">
+        <div class="brand-symbol"><span>N</span></div>
+        <div class="brand-name">
+            NeuroScan<span>AI</span>
+            <small>INTELLIGENCE PLATFORM</small>
+        </div>
+    </a>
+
+    <nav class="nav-links">
+        <a href="#home" class="active">Dashboard</a>
+        <a href="#workspace">Analysis</a>
+        <a href="#technology">Technology</a>
+    </nav>
+
+    <div class="nav-status">
+        <span class="status-dot"></span>
+        System Online
+    </div>
+</header>
+
+<main class="main-container" id="home">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                <span class="badge-spark">✦</span>
+                BRAIN TUMOR DETECTION SYSTEM
+            </div>
+
+            <h1>
+                Intelligence Behind<br>
+                <span>Every MRI Scan.</span>
+            </h1>
+
+            <p class="hero-description">
+                An AI-powered brain MRI analysis platform combining
+                advanced CNN classification and U-Net segmentation
+                to visualize predicted tumor regions.
+            </p>
+
+            <a href="#workspace" class="hero-button">
+                Start Analysis <span>↗</span>
+            </a>
+        </div>
+
+        <div class="hero-visual">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+
+            <div class="visual-circle">
+                <div class="visual-center">
+                    <svg class="brain-svg" viewBox="0 0 100 100"
+                         role="img" aria-label="Brain illustration" fill="none">
+                        <path d="M49.8 17.5C44.4 9.7 31.9 11.2 29.4 21.1C19.2 20.8 13.1 31.7 18.4 40.1C10.8 48.1 14.2 61 24.1 64.4C22.6 75.1 33.3 82.7 42.4 76.6C44.9 84.4 55.1 84.4 57.6 76.6C66.7 82.7 77.4 75.1 75.9 64.4C85.8 61 89.2 48.1 81.6 40.1C86.9 31.7 80.8 20.8 70.6 21.1C68.1 11.2 55.6 9.7 50.2 17.5Z"
+                              stroke="currentColor" stroke-width="3"
+                              stroke-linejoin="round"/>
+                        <path d="M50 17.5V78M30 23C38 24 41 31 38 38M18.5 43C27 40 34 45 33 53M25 65C34 61 42 67 41 75M70 23C62 24 59 31 62 38M81.5 43C73 40 66 45 67 53M75 65C66 61 58 67 59 75"
+                              stroke="currentColor" stroke-width="2.4"
+                              stroke-linecap="round"/>
+                        <path d="M41 46C44 42 47 43 50 47C53 43 56 42 59 46"
+                              stroke="currentColor" stroke-width="2.2"
+                              stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="floating-chip chip-top">
+                <span class="chip-dot"></span>
+                CNN CLASSIFICATION
+            </div>
+
+            <div class="floating-chip chip-bottom">
+                <span class="chip-dot"></span>
+                U-NET SEGMENTATION
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ANALYSIS WORKSPACE -->
+    <section class="workspace" id="workspace">
+
+        <div class="workspace-heading">
+            <div>
+                <p class="section-overline">ANALYSIS WORKSPACE</p>
+                <h2>Brain MRI Analysis</h2>
+                <p class="workspace-subtitle">
+                    Upload an MRI image to begin AI-powered analysis.
+                </p>
+            </div>
+
+            <div class="workspace-label">
+                <span class="status-dot"></span>
+                Ready for Analysis
+            </div>
+        </div>
+
+
+        <div class="analysis-grid">
+
+            <!-- UPLOAD PANEL -->
+            <div class="panel upload-panel">
+
+                <div class="panel-header">
+                    <div class="panel-title-group">
+                        <div class="step-number">01</div>
+                        <div>
+                            <h3>Upload MRI Scan</h3>
+                            <p>Select your brain MRI image</p>
+                        </div>
+                    </div>
+
+                    <div class="panel-icon">＋</div>
+                </div>
+
+
+                <!-- DROP ZONE -->
+                <div class="upload-area" id="drop-area">
+
+                    <input
+                        type="file"
+                        id="image-input"
+                        accept=".jpg,.jpeg,.png"
+                        hidden
+                    >
+
+                    <div class="upload-graphic">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 16V4M7 9L12 4L17 9"
+                                  stroke="currentColor" stroke-width="1.8"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"/>
+                            <path d="M4 16.5V19C4 20.1 4.9 21 6 21H18C19.1 21 20 20.1 20 19V16.5"
+                                  stroke="currentColor" stroke-width="1.8"
+                                  stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <h3>Drag & Drop Your MRI</h3>
+
+                    <p>
+                        Drop your image here or browse from your device
+                    </p>
+
+                    <button class="browse-btn" id="browse-btn">
+                        <span>＋</span> Browse Image
+                    </button>
+
+                    <div class="file-info">
+                        <span>JPG</span>
+                        <span>JPEG</span>
+                        <span>PNG</span>
+                        <span>MAX 10 MB</span>
+                    </div>
+                </div>
+
+
+                <!-- IMAGE PREVIEW -->
+                <div class="preview-container" id="preview-container" hidden>
+
+                    <div class="preview-top">
+                        <span class="preview-label">
+                            <span class="status-dot"></span>
+                            IMAGE SELECTED
+                        </span>
+
+                        <button class="remove-btn"
+                                id="remove-image" type="button">
+                            Remove Image ×
+                        </button>
+                    </div>
+
+                    <div class="preview-image-wrapper">
+                        <img id="image-preview" alt="Uploaded MRI scan">
+                    </div>
+
+                    <p id="file-name" class="file-name"></p>
+                </div>
+
+
+                <button class="analyze-btn" id="analyze-btn" disabled>
+                    <span>Analyze MRI Scan</span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+                <div class="upload-security">
+                    <span>◇</span>
+                    Image processed through your application backend.
+                </div>
+
+            </div>
+
+
+            <!-- RESULTS PANEL -->
+            <div class="panel results-panel">
+
+                <div class="panel-header">
+                    <div class="panel-title-group">
+                        <div class="step-number">02</div>
+                        <div>
+                            <h3>AI Analysis Results</h3>
+                            <p>Classification and segmentation output</p>
+                        </div>
+                    </div>
+
+                    <div class="panel-icon">✧</div>
+                </div>
+
+
+                <!-- EMPTY STATE -->
+                <div class="empty-state" id="empty-state">
+
+                    <div class="empty-visual">
+                        <div class="empty-ring"></div>
+                        <div class="empty-brain">✧</div>
+                    </div>
+
+                    <h3>Awaiting MRI Analysis</h3>
+
+                    <p>
+                        Your analysis results will appear here
+                        after processing the uploaded MRI scan.
+                    </p>
+
+                    <div class="empty-footer">
+                        CNN CLASSIFIER <span>•</span> U-NET SEGMENTER
+                    </div>
+                </div>
+
+
+                <!-- PREDICTION RESULTS -->
+                <div id="results-container" hidden>
+
+                    <!-- CLASSIFICATION -->
+                    <div class="result-block classification-block">
+
+                        <div class="result-heading">
+                            <span class="result-icon">✦</span>
+                            <p>01 / TUMOR CLASSIFICATION</p>
+                        </div>
+
+                        <h3 id="predicted-class">--</h3>
+
+                        <div class="confidence-heading">
+                            <p id="confidence" class="confidence-text">
+                                Confidence: --
+                            </p>
+                            <span id="confidence-percent"
+                                  class="confidence-percent">--</span>
+                        </div>
+
+                        <div class="confidence-track"
+                             role="progressbar"
+                             aria-label="CNN prediction confidence"
+                             aria-valuemin="0"
+                             aria-valuemax="100"
+                             aria-valuenow="0"
+                             id="confidence-track">
+                            <div id="confidence-bar"
+                                 class="confidence-fill"></div>
+                        </div>
+
+                        <p class="confidence-note">
+                            Model confidence for this image, not a measure
+                            of diagnostic certainty.
+                        </p>
+                    </div>
+
+
+                    <!-- SEGMENTATION -->
+                    <div class="result-block segmentation-block">
+
+                        <div class="result-heading">
+                            <span class="result-icon">◎</span>
+                            <p>02 / TUMOR SEGMENTATION</p>
+                        </div>
+
+                        <div class="comparison-grid">
+
+                            <div class="comparison-item">
+                                <div class="comparison-label">
+                                    <span class="comparison-dot original-dot"></span>
+                                    ORIGINAL MRI
+                                </div>
+
+                                <div class="segmentation-viewer">
+                                    <img
+                                        id="original-result-image"
+                                        alt="Original uploaded MRI scan"
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="comparison-item">
+                                <div class="comparison-label">
+                                    <span class="comparison-dot overlay-dot"></span>
+                                    U-NET OVERLAY
+                                </div>
+
+                                <div class="segmentation-viewer">
+                                    <img
+                                        id="segmentation-image"
+                                        alt="U-Net predicted tumor overlay"
+                                    >
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="segmentation-caption">
+                            <span class="legend-dot"></span>
+                            Predicted tumor region
+                        </div>
+
+                        <p id="segmentation-status"
+                           class="segmentation-status"></p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- TECHNOLOGY -->
+    <section class="technology-section" id="technology">
+
+        <div class="technology-heading">
+            <p class="section-overline">POWERED BY DEEP LEARNING</p>
+            <h2>Two Models. One Intelligent System.</h2>
+            <p>
+                A dual-model architecture designed for MRI
+                classification and predicted tumor visualization.
+            </p>
+        </div>
+
+        <div class="technology-grid">
+
+            <div class="technology-card">
+                <div class="technology-card-top">
+                    <div class="technology-icon">01</div>
+                    <span class="technology-tag">CLASSIFICATION</span>
+                </div>
+
+                <h3>Convolutional Neural Network</h3>
+
+                <p>
+                    An optimized CNN model that classifies brain MRI
+                    images into Meningioma, Glioma and Pituitary categories.
+                </p>
+
+                <div class="technology-footer">
+                    CNN MODEL <span>→</span>
+                </div>
+            </div>
+
+            <div class="technology-card">
+                <div class="technology-card-top">
+                    <div class="technology-icon">02</div>
+                    <span class="technology-tag">SEGMENTATION</span>
+                </div>
+
+                <h3>U-Net Architecture</h3>
+
+                <p>
+                    A deep learning segmentation model that predicts
+                    pixel-level tumor regions and generates an overlay.
+                </p>
+
+                <div class="technology-footer">
+                    U-NET MODEL <span>→</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- DISCLAIMER -->
+    <section class="disclaimer">
+        <span class="disclaimer-icon">ⓘ</span>
+
+        <p>
+            <strong>Educational Purpose Only:</strong>
+            This application is an academic deep learning project.
+            Its predictions and segmentation outputs are experimental
+            and are not medical diagnoses. AI predictions may be incorrect
+            or incomplete. Always consult qualified medical professionals.
+        </p>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-brand">
+            NeuroScan<span>AI</span>
+        </div>
+
+        <p>
+            Brain Tumor Detection System · Academic Project · 2026
+        </p>
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
