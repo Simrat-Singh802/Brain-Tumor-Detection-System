@@ -1,57 +1,85 @@
-# Brain Tumor Detection System
+# 🧠 Brain Tumor Detection System
 
-An AI-powered brain tumor detection system that uses Deep Learning to classify brain MRI images and segment tumor regions.
+A deep learning-based application for brain tumor classification and tumor region segmentation using MRI images.
 
 ## 📌 Project Overview
 
-The **Brain Tumor Detection System** is a deep learning-based project designed to assist in the analysis of brain MRI images.
+The **Brain Tumor Detection System** uses deep learning techniques to analyse brain MRI images through two models:
 
-The system combines two deep learning approaches:
+- **Convolutional Neural Network (CNN):** Classifies MRI images into three brain tumor categories.
+- **U-Net:** Generates segmentation masks to identify and highlight predicted tumor regions.
 
-- **Convolutional Neural Network (CNN):** Classifies MRI images into three tumor categories.
-- **U-Net:** Performs tumor segmentation to identify and highlight tumor regions in MRI images.
-
-The project also includes a web application that allows users to upload MRI images and view the model's predictions.
+The project includes a web application where users can upload MRI images and view classification and segmentation results.
 
 ## ✨ Key Features
 
-- MRI image upload through a web interface.
+- Upload brain MRI images through a web interface.
 - Brain tumor classification using CNN.
-- Tumor segmentation using U-Net.
-- Prediction confidence display.
-- Visual representation of segmentation results.
-- User-friendly web application.
+- Classification into three tumor categories.
+- Display prediction confidence.
+- Tumor region segmentation using U-Net.
+- Visual representation of predicted tumor regions using a red overlay.
 
 ## 🧠 Supported Tumor Classes
 
 The CNN model supports three categories:
 
-1. Glioma
-2. Meningioma
+1. Meningioma
+2. Glioma
 3. Pituitary Tumor
 
 ## ⚙️ Technologies Used
 
+**Programming Language**
 - Python
-- TensorFlow / Keras
-- Convolutional Neural Networks (CNN)
+
+**Deep Learning**
+- TensorFlow
+- Keras
+- Convolutional Neural Network (CNN)
 - U-Net Architecture
+
+**Image Processing and Numerical Computing**
 - NumPy
-- Pandas
-- Matplotlib
 - OpenCV
+- Pillow
+
+**Backend**
 - FastAPI
-- HTML / CSS
+- Uvicorn
 
-## 🏗️ System Architecture
+**Frontend**
+- HTML
+- CSS
+- JavaScript
 
-The system follows this general workflow:
+## 💻 System Requirements
 
-1. User uploads a brain MRI image.
-2. The image is preprocessed.
-3. The CNN model performs tumor classification.
-4. The U-Net model generates a tumor segmentation mask.
-5. The web application displays the classification and segmentation results.
+### Hardware Requirements
+
+| Component | Minimum | Recommended |
+|---|---|---|
+| Processor | Intel Core i5 or equivalent | Intel Core i5/i7 or equivalent |
+| RAM | 8 GB | 16 GB |
+| Storage | 5 GB free space | 10 GB free space |
+| GPU | Not required for basic inference | Compatible NVIDIA GPU |
+
+### Software Requirements
+
+- Windows 10/11 or Linux
+- Python version compatible with TensorFlow
+- Visual Studio Code or another Python IDE
+- Google Chrome, Firefox or Microsoft Edge
+
+## 🏗️ System Workflow
+
+1. The user uploads a brain MRI image.
+2. The image is converted to grayscale.
+3. The image is resized to 224 × 224 pixels and normalized.
+4. The CNN model predicts the tumor category.
+5. The U-Net model generates a segmentation mask.
+6. The predicted tumor region is highlighted using a red overlay.
+7. The application displays the classification and segmentation results.
 
 ## 📊 Model Performance
 
@@ -63,55 +91,96 @@ The system follows this general workflow:
 | Experiment 2 | 61.70% |
 | Experiment 3 | **75.32%** |
 
-Best reported CNN accuracy: **75.32%**
+**Best reported CNN accuracy: 75.32%**
 
 ### U-Net Segmentation Results
 
-| Metric | Result |
+| Evaluation Metric | Result |
 |---|---:|
 | Mean Dice Score | 0.67 |
 | Mean IoU | 0.5873 |
 | Test Images | 504 |
 
-## 🖥️ Application Screenshots
-
-Screenshots of the web application and model predictions will be added here.
-
-## 🚀 Installation and Setup
-
-1. Clone the repository:
-
-   ```bash
-   git clone YOUR_GITHUB_REPOSITORY_URL
-   ```
-
-2. Navigate to the project directory:
-
-   ```bash
-   cd Brain-Tumor-Detection-System
-   ```
-
-3. Install the required dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Run the Flask application using the entry-point file in the project.
-
-   ```bash
-   python main.py
-   ```
-
-   The exact entry-point filename may need to be adjusted to match the repository.
+These values represent the experimental results reported for the project.
 
 ## 📁 Project Structure
 
-The repository contains the model files, application code, preprocessing scripts, and supporting resources. Refer to the uploaded project folders for their exact organization.
+```text
+Brain-Tumor-Detection-System/
+│
+├── frontend/
+│   ├── index.html
+│   ├── script.js
+│   ├── style.css
+│   └── style-updates.css
+│
+├── models/
+│   ├── best_brain_tumor_unet.keras
+│   ├── brain_tumor_cnn_exp3.weights.h5
+│   └── brain_tumor_cnn_exp3_final.keras
+│
+├── main.py
+├── requirements.txt
+└── README.md
+```
+
+## 🚀 Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Simrat-Singh802/Brain-Tumor-Detection-System.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd Brain-Tumor-Detection-System
+```
+
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate the virtual environment on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Run the Application
+
+```bash
+uvicorn main:app --host 127.0.0.1 --port 8001 --reload
+```
+
+### 6. Open the Application
+
+Open your browser and visit:
+
+**Web Application:**
+
+```text
+http://127.0.0.1:8001
+```
+
+**FastAPI Interactive Documentation:**
+
+```text
+http://127.0.0.1:8001/docs
+```
 
 ## ⚠️ Disclaimer
 
-This project is developed for educational and experimental purposes. It is not clinically validated and should not be used as a substitute for professional medical diagnosis.
+This project is developed for educational and experimental purposes. It is not clinically validated and must not be used as a substitute for professional medical diagnosis or treatment.
 
 ## 👨‍💻 Author
 
