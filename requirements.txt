@@ -1,8 +1,0 @@
-tensorflow
-numpy
-pandas
-matplotlib
-opencv-python
-flask
-Pillow
-scikit-learn
